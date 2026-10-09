@@ -23,3 +23,8 @@ The frozen source inside SlackQuery is provenance, not the deployable rollback a
 Restore the prior `EMBED_URL` and key configuration. Isolate or delete only rows carrying
 the aborted model/content provenance. A partial E5 backfill must never be relabeled or
 mixed with Nomic vectors.
+
+Stop `embed` and `semantic-agent` before rollback. Restore the previous immutable
+FreeHire extension and Compose override. If data rollback is required, preserve a backup,
+delete chunks only for jobs stamped `intfloat/multilingual-e5-base-chunked-v1`, clear
+those model/hash stamps, and clear matching live outbox rows in one reviewed transaction.

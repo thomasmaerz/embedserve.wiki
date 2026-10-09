@@ -30,3 +30,17 @@ expected to be negligible relative to inference.
 Batch 16 p95 crossed the review line by 0.6 percentage points, while its p50 and
 throughput stayed within 2%; the isolated tail sample is accepted as measurement
 variance. Synthetic vectors matched exactly.
+
+## E5 and FreeHire
+
+| E5 input count | p50 | p95 | Throughput |
+|---:|---:|---:|---:|
+| 1 | 369 ms | 377 ms | 2.77 vectors/s |
+| 8 | 667 ms | 718 ms | 11.87 vectors/s |
+| 16 | 1,003 ms | 1,194 ms | 15.18 vectors/s |
+| 32 | 1,721 ms | 1,909 ms | 18.34 vectors/s |
+
+Median switches were 9.79 seconds Nomic-to-E5 and 9.05 seconds E5-to-Nomic including
+reservation retries and anti-thrash. FreeHire processed 1,000 jobs in 292 seconds and
+10,000 in 2,728 seconds with zero failures. Initial full-corpus ETA is approximately
+24-26 hours at the measured 3.4-3.7 jobs/s.

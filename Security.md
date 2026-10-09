@@ -12,6 +12,8 @@ direct:
 - one unprivileged service process;
 - source-host network restriction;
 - no header, key, or request-text logging.
+- ETL semantic candidate service bound only to loopback.
+- sanitized inference/model-load failures without stack traces or inputs.
 
 Plain HTTP is accepted only inside the isolated trusted LAN. Add TLS or a VPN before the
 route crosses an untrusted network. Authentication does not protect a plaintext bearer
