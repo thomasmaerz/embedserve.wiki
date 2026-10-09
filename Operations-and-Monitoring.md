@@ -20,3 +20,9 @@ credentials. Keep the old key only for a bounded rollback window.
 For this trusted-LAN service: systemd state, request latency/status, model load time,
 RSS, VRAM, retry count, and error rate are sufficient. Add infrastructure only when an
 observed risk justifies it.
+
+On the tested Pascal stack, a preventive process recycle after 50 successful E5 requests
+is expected during bulk work. systemd restarts the single process and clients continue
+through bounded retries. If host `nvidia-smi` hangs, stop the embedding LXC and reset the
+GPU's upstream PCI subordinate bus before restarting; do not run multiple recovery
+processes against the wedged device.
