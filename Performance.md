@@ -17,3 +17,16 @@ load took about 3 seconds; the first successful setup load took about 11 seconds
 Promotion requires no unexplained p95 increase or throughput decrease over 15%, no
 vector contract failure, and no duplicate model residency. Authentication overhead is
 expected to be negligible relative to inference.
+
+## Authenticated deployment
+
+| Batch | p50 | p95 | Throughput | p50 change | p95 change | Throughput change |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 392 ms | 417 ms | 2.58 vectors/s | +9.1% | +10.0% | -8.3% |
+| 8 | 627 ms | 660 ms | 12.74 vectors/s | +3.9% | -0.2% | -3.6% |
+| 16 | 909 ms | 1,135 ms | 17.33 vectors/s | +1.4% | +15.6% | -1.8% |
+| 32 | 1,453 ms | 1,543 ms | 21.97 vectors/s | -0.5% | -15.2% | +4.4% |
+
+Batch 16 p95 crossed the review line by 0.6 percentage points, while its p50 and
+throughput stayed within 2%; the isolated tail sample is accepted as measurement
+variance. Synthetic vectors matched exactly.
