@@ -45,8 +45,9 @@ reservation retries and anti-thrash. FreeHire processed 1,000 jobs in 292 second
 10,000 in 2,728 seconds with zero failures. Initial full-corpus ETA is approximately
 24-26 hours at the measured 3.4-3.7 jobs/s.
 
-Current corpus state is 13,539 jobs and 33,946 unit-normalized 768-dimensional chunks
-under one E5 identity. 13,274 jobs are content-current; 265 changed after embedding and
-are excluded until refreshed. The clean queue contains 50,855 rows. Long Pascal drains
-use preventive single-process recycling after 50 E5 requests; this avoids the observed
-poisoned CUDA-context failure without model overlap.
+Current corpus state is 15,138 jobs and 37,975 unit-normalized 768-dimensional chunks
+under one E5 identity. 15,137 jobs are content-current; one changed after embedding and
+is excluded until refreshed. The clean queue contains 49,461 rows. Long Pascal drains
+use preventive single-process recycling after 50 E5 requests; the corrected admission
+drain completed a 1,000-entry stage in 299 seconds with 933 embeds, 67 stale/closed
+removals and zero failures, without model overlap.
